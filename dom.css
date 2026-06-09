@@ -1,0 +1,465 @@
+/* ============================================================
+   dom.css — Demo JavaScript DOM P7
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0F1535;
+  color: #CADCFC;
+  line-height: 1.6;
+}
+
+/* ── NAV ─────────────────────────────────────────────────── */
+nav {
+  background: #1E2761;
+  border-bottom: 3px solid #F2C94C;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav strong {
+  color: #F2C94C;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  margin-right: 8px;
+}
+
+nav a {
+  color: #CADCFC;
+  text-decoration: none;
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid #2A3680;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  transition: background 0.15s;
+}
+
+nav a:hover {
+  background: #F2C94C;
+  color: #1E2761;
+  border-color: #F2C94C;
+}
+
+/* ── PAGE HEADER ─────────────────────────────────────────── */
+.page-header {
+  padding: 40px 32px 28px;
+  border-bottom: 1px solid #1E2761;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  color: #FFFFFF;
+  margin-bottom: 6px;
+}
+
+/* ── MAIN ────────────────────────────────────────────────── */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+/* ── DESC ────────────────────────────────────────────────── */
+.desc {
+  font-size: 14px;
+  color: #8899CC;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* ── DEMO SECTION ────────────────────────────────────────── */
+.demo-section {
+  margin-bottom: 64px;
+}
+
+.section-label {
+  display: inline-block;
+  background: #F2C94C;
+  color: #0F1535;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 10px;
+  border-radius: 3px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.demo-section h2 {
+  font-size: 22px;
+  color: #FFFFFF;
+  margin-bottom: 6px;
+  font-family: 'Courier New', monospace;
+}
+
+/* ── DEMO CARD ───────────────────────────────────────────── */
+.demo-card {
+  background: #1A1F3A;
+  border: 1px solid #2A3680;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-top: 16px;
+}
+
+.demo-card h3 {
+  font-size: 13px;
+  font-weight: bold;
+  color: #5A6182;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #2A3680;
+}
+
+/* ── CODE BLOCK ──────────────────────────────────────────── */
+pre {
+  background: #0F1535;
+  border-left: 4px solid #F2C94C;
+  border-radius: 4px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin-bottom: 4px;
+}
+
+pre code {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: #CADCFC;
+  line-height: 1.7;
+}
+
+code {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  background: #0F1535;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: #F2C94C;
+}
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+button {
+  background: #1E2761;
+  color: #CADCFC;
+  border: 1px solid #3A4A8A;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+button:hover {
+  background: #F2C94C;
+  color: #0F1535;
+  border-color: #F2C94C;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  align-items: center;
+}
+
+/* ── INPUTS ──────────────────────────────────────────────── */
+input[type="text"] {
+  background: #0F1535;
+  border: 1px solid #2A3680;
+  border-radius: 4px;
+  color: #CADCFC;
+  font-size: 14px;
+  padding: 8px 12px;
+  font-family: Arial, sans-serif;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #F2C94C;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.input-row input { flex: 1; }
+
+/* ── RESULT BOX ──────────────────────────────────────────── */
+.result-box {
+  background: #0F1535;
+  border: 1px solid #2A3680;
+  border-radius: 4px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #F2C94C;
+  font-family: Arial, sans-serif;
+  min-height: 44px;
+  margin-top: 8px;
+  transition: all 0.2s;
+}
+
+/* ── HINT ────────────────────────────────────────────────── */
+.hint {
+  font-size: 12px;
+  color: #5A6182;
+  font-style: italic;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+/* ── DEMO TARGET ─────────────────────────────────────────── */
+.demo-target {
+  font-size: 15px;
+  color: #CADCFC;
+  background: #0F1535;
+  border: 1px solid #2A3680;
+  border-left: 4px solid #CADCFC;
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-bottom: 4px;
+  line-height: 1.6;
+  transition: all 0.2s;
+}
+
+/* ── STYLE DEMO BOX ──────────────────────────────────────── */
+.demo-box {
+  width: 100px;
+  height: 100px;
+  background: #1E2761;
+  border: 2px solid #CADCFC;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #FFFFFF;
+  font-family: 'Courier New', monospace;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+/* ── CLASS DEMO BOX ──────────────────────────────────────── */
+.class-demo-box {
+  padding: 14px 18px;
+  border-radius: 6px;
+  border: 2px solid #2A3680;
+  background: #0F1535;
+  font-size: 14px;
+  color: #8899CC;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.class-demo-box code {
+  background: #1A1F3A;
+  padding: 2px 8px;
+  border-radius: 3px;
+  color: #F2C94C;
+  font-size: 12px;
+}
+
+/* class states — ditambahkan via classList */
+.state-sorot {
+  background: #2A1F00 !important;
+  border-color: #F2C94C !important;
+  color: #F2C94C !important;
+}
+
+.state-bold {
+  font-weight: bold;
+  font-size: 16px;
+  color: #FFFFFF !important;
+}
+
+.state-border {
+  border: 3px dashed #5EA854 !important;
+}
+
+/* ── COUNTER ─────────────────────────────────────────────── */
+.counter-display {
+  text-align: center;
+  padding: 20px 0 8px;
+}
+
+.counter-display span {
+  font-size: 72px;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+  color: #F2C94C;
+  display: block;
+  line-height: 1;
+  transition: transform 0.1s;
+}
+
+/* ── HOVER ZONE ──────────────────────────────────────────── */
+.hover-zone {
+  border: 2px dashed #2A3680;
+  border-radius: 6px;
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #5A6182;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.hover-zone:hover,
+.hover-zone.aktif {
+  background: #1A2560;
+  border-color: #F2C94C;
+  color: #F2C94C;
+}
+
+.hover-zone:focus {
+  outline: none;
+  border-color: #F2C94C;
+  color: #F2C94C;
+}
+
+/* ── EVENT LOG ───────────────────────────────────────────── */
+.event-log {
+  background: #0A0E24;
+  border: 1px solid #1E2761;
+  border-radius: 4px;
+  padding: 12px 14px;
+  min-height: 80px;
+  max-height: 160px;
+  overflow-y: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+}
+
+.log-entry {
+  color: #5EA854;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #1A1F3A;
+  padding-bottom: 4px;
+}
+
+.log-entry span.time {
+  color: #5A6182;
+  margin-right: 8px;
+}
+
+.log-empty {
+  color: #5A6182;
+  font-style: italic;
+}
+
+/* ── DAFTAR DINAMIS ──────────────────────────────────────── */
+.daftar {
+  list-style: none;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.daftar li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0F1535;
+  border: 1px solid #2A3680;
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #CADCFC;
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.daftar li button {
+  font-size: 11px;
+  padding: 3px 10px;
+  background: transparent;
+  border-color: #C44545;
+  color: #C44545;
+}
+
+.daftar li button:hover {
+  background: #C44545;
+  color: #FFFFFF;
+  border-color: #C44545;
+}
+
+/* ── CLONE ───────────────────────────────────────────────── */
+.kartu {
+  background: #1E2761;
+  border: 1px solid #3A4A8A;
+  border-radius: 6px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: #CADCFC;
+  width: fit-content;
+  margin-bottom: 12px;
+}
+
+.kartu strong {
+  color: #F2C94C;
+  font-size: 15px;
+}
+
+.kartu span {
+  color: #8899CC;
+  font-size: 13px;
+}
+
+.klon-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 10px;
+}
+
+.klon-grid .kartu {
+  border-color: #5EA854;
+  background: #0F2A1A;
+  margin-bottom: 0;
+}
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+footer {
+  background: #1E2761;
+  color: #5A6182;
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  border-top: 3px solid #F2C94C;
+  margin-top: 40px;
+}

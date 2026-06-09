@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Demo P7 — JavaScript DOM</title>
+  <link rel="stylesheet" href="dom.css" />
+</head>
+<body>
+
+  <nav>
+    <strong>P7 Demo</strong>
+    <a href="#getelementbyid">getElementById</a>
+    <a href="#style">style</a>
+    <a href="#value">input value</a>
+    <a href="#classlist">classList</a>
+    <a href="#events">addEventListener</a>
+    <a href="#createelement">createElement</a>
+  </nav>
+
+  <div class="page-header">
+    <h1>JavaScript DOM — Demo Interaktif</h1>
+    <p class="desc">
+      Semua yang terjadi di halaman ini dikendalikan oleh JavaScript yang mengubah DOM secara langsung.
+      Buka DevTools (F12) → Console untuk melihat log real-time.
+    </p>
+  </div>
+
+  <main>
+
+    <!-- ================================================== -->
+    <!-- 1. getElementById + innerHTML                        -->
+    <!-- ================================================== -->
+    <section id="getelementbyid" class="demo-section">
+      <div class="section-label">01</div>
+      <h2>getElementById &amp; innerHTML</h2>
+      <p class="desc">Ambil elemen berdasarkan ID-nya, lalu ubah isinya.</p>
+
+      <div class="demo-card">
+        <h3>Kode yang dipakai</h3>
+        <pre><code>// ambil elemen
+const el = document.getElementById('teks-target');
+
+// ganti isi
+el.innerHTML = 'Teks baru! &lt;b&gt;Bisa pakai HTML juga.&lt;/b&gt;';
+
+// tambah ke isi yang sudah ada
+el.innerHTML += ' ...tambahan';
+
+// baca isi
+console.log(el.innerHTML);</code></pre>
+      </div>
+
+      <div class="demo-card">
+        <h3>Coba langsung</h3>
+        <p class="demo-target" id="teks-target">
+          Halo! Saya adalah sebuah paragraf. ID saya adalah <code>teks-target</code>.
+        </p>
+        <div class="btn-row">
+          <button onclick="
+            document.getElementById('teks-target').innerHTML =
+              'Teks berhasil diganti! <b>innerHTML bisa render HTML.</b>';
+          ">ganti teks</button>
+
+          <button onclick="
+            document.getElementById('teks-target').innerHTML +=
+              ' ← ini ditambahkan!';
+          ">tambah teks</button>
+
+          <button onclick="
+            document.getElementById('teks-target').innerHTML =
+              'Halo! Saya adalah sebuah paragraf. ID saya adalah <code>teks-target</code>.';
+          ">reset</button>
+        </div>
+      </div>
+
+      <!-- textContent vs innerHTML -->
+      <div class="demo-card">
+        <h3>textContent vs innerHTML</h3>
+        <p class="desc" style="margin-bottom: 12px;">
+          <code>textContent</code> menulis teks mentah — tag HTML tidak dirender.<br/>
+          <code>innerHTML</code> merender tag HTML di dalamnya.
+        </p>
+        <p id="teks-compare" class="demo-target">Klik salah satu tombol di bawah.</p>
+        <div class="btn-row">
+          <button onclick="
+            document.getElementById('teks-compare').textContent =
+              'Ini pakai textContent: <b>tag ini tidak dirender</b>';
+          ">textContent</button>
+          <button onclick="
+            document.getElementById('teks-compare').innerHTML =
+              'Ini pakai innerHTML: <b>tag ini dirender jadi tebal</b>';
+          ">innerHTML</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- 2. .style                                           -->
+    <!-- ================================================== -->
+    <section id="style" class="demo-section">
+      <div class="section-label">02</div>
+      <h2>element.style</h2>
+      <p class="desc">Ubah properti CSS langsung dari JavaScript.</p>
+
+      <div class="demo-card">
+        <h3>Kode yang dipakai</h3>
+        <pre><code>const kotak = document.getElementById('kotak');
+
+// ubah warna
+kotak.style.backgroundColor = '#E24B4A';
+
+// ubah ukuran
+kotak.style.width = '200px';
+
+// ubah border-radius (camelCase!)
+kotak.style.borderRadius = '50%';
+
+// ubah transform
+kotak.style.transform = 'rotate(45deg)';</code></pre>
+      </div>
+
+      <div class="demo-card">
+        <h3>Coba langsung</h3>
+        <div id="kotak-style" class="demo-box">JS</div>
+        <div class="btn-row" style="margin-top: 16px; flex-wrap: wrap;">
+          <button onclick="document.getElementById('kotak-style').style.backgroundColor='#E24B4A'">merah</button>
+          <button onclick="document.getElementById('kotak-style').style.backgroundColor='#1D9E75'">hijau</button>
+          <button onclick="document.getElementById('kotak-style').style.backgroundColor='#EF9F27'">kuning</button>
+          <button onclick="document.getElementById('kotak-style').style.backgroundColor='#534AB7'">ungu</button>
+          <button onclick="document.getElementById('kotak-style').style.borderRadius='50%'">lingkaran</button>
+          <button onclick="document.getElementById('kotak-style').style.borderRadius='4px'">kotak</button>
+          <button onclick="document.getElementById('kotak-style').style.transform='rotate(45deg) scale(1.2)'">putar + besar</button>
+          <button onclick="document.getElementById('kotak-style').style.fontSize='10px'">teks kecil</button>
+          <button onclick="
+            let k = document.getElementById('kotak-style');
+            k.style.backgroundColor = '#1E2761';
+            k.style.borderRadius = '8px';
+            k.style.transform = '';
+            k.style.fontSize = '';
+          ">reset</button>
+        </div>
+        <p class="hint">Properti CSS ditulis camelCase di JS: <code>background-color</code> → <code>backgroundColor</code>, <code>border-radius</code> → <code>borderRadius</code></p>
+      </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- 3. input .value                                     -->
+    <!-- ================================================== -->
+    <section id="value" class="demo-section">
+      <div class="section-label">03</div>
+      <h2>input.value</h2>
+      <p class="desc">Baca apa yang diketik user dari elemen <code>&lt;input&gt;</code>.</p>
+
+      <div class="demo-card">
+        <h3>Kode yang dipakai</h3>
+        <pre><code>const input = document.getElementById('nama-input');
+
+// baca nilai input
+const nilai = input.value;
+
+// tampilkan ke elemen lain
+document.getElementById('output').textContent =
+  'Halo, ' + nilai + '!';
+
+// kosongkan input
+input.value = '';</code></pre>
+      </div>
+
+      <div class="demo-card">
+        <h3>Coba langsung</h3>
+        <div class="input-row">
+          <input type="text" id="nama-input" placeholder="ketik nama kamu..." />
+          <button onclick="
+            const val = document.getElementById('nama-input').value || 'Anonim';
+            document.getElementById('output-sapa').textContent = 'Halo, ' + val + '! Selamat datang di P7.';
+            document.getElementById('nama-input').value = '';
+          ">sapa!</button>
+        </div>
+        <div class="result-box" id="output-sapa">Belum disapa...</div>
+      </div>
+
+      <!-- live preview -->
+      <div class="demo-card">
+        <h3>Live preview — update saat mengetik</h3>
+        <pre><code>input.addEventListener('input', function() {
+  preview.textContent = input.value;
+});</code></pre>
+        <div class="input-row" style="margin-top: 12px;">
+          <input type="text" id="live-input" placeholder="ketik sesuatu..." oninput="
+            const v = this.value || '(kosong)';
+            document.getElementById('live-output').textContent = v;
+          " />
+        </div>
+        <div class="result-box" id="live-output">(kosong)</div>
+      </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- 4. classList                                        -->
+    <!-- ================================================== -->
+    <section id="classlist" class="demo-section">
+      <div class="section-label">04</div>
+      <h2>classList</h2>
+      <p class="desc">Tambah, hapus, dan toggle class CSS pada elemen.</p>
+
+      <div class="demo-card">
+        <h3>Kode yang dipakai</h3>
+        <pre><code>const el = document.getElementById('target');
+
+el.classList.add('aktif');      // tambah class
+el.classList.remove('aktif');   // hapus class
+el.classList.toggle('aktif');   // tambah jika tidak ada, hapus jika ada
+
+// cek apakah class ada
+if (el.classList.contains('aktif')) {
+  console.log('class aktif ada!');
+}
+
+// lihat semua class
+console.log([...el.classList]);</code></pre>
+      </div>
+
+      <div class="demo-card">
+        <h3>Coba langsung</h3>
+        <div id="kotak-class" class="class-demo-box">
+          <span>Kelas saya sekarang:</span>
+          <code id="class-display">—</code>
+        </div>
+        <div class="btn-row" style="margin-top: 12px; flex-wrap: wrap;">
+          <button onclick="
+            document.getElementById('kotak-class').classList.add('state-sorot');
+            updateClassDisplay();
+          ">add sorot</button>
+          <button onclick="
+            document.getElementById('kotak-class').classList.remove('state-sorot');
+            updateClassDisplay();
+          ">remove sorot</button>
+          <button onclick="
+            document.getElementById('kotak-class').classList.toggle('state-bold');
+            updateClassDisplay();
+          ">toggle bold</button>
+          <button onclick="
+            document.getElementById('kotak-class').classList.toggle('state-border');
+            updateClassDisplay();
+          ">toggle border</button>
+          <button onclick="
+            document.getElementById('kotak-class').className = 'class-demo-box';
+            updateClassDisplay();
+          ">clear semua</button>
+        </div>
+        <p class="hint" id="contains-hint" style="margin-top: 8px;"></p>
+      </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- 5. addEventListener                                 -->
+    <!-- ================================================== -->
+    <section id="events" class="demo-section">
+      <div class="section-label">05</div>
+      <h2>addEventListener</h2>
+      <p class="desc">Pasang "pendengar" yang menunggu event tertentu terjadi.</p>
+
+      <div class="demo-card">
+        <h3>Kode yang dipakai</h3>
+        <pre><code>const btn = document.getElementById('tombol');
+
+// event click
+btn.addEventListener('click', function() {
+  console.log('tombol diklik!');
+});
+
+// event mouseover & mouseout
+btn.addEventListener('mouseover', () => { ... });
+btn.addEventListener('mouseout',  () => { ... });
+
+// event keyboard — dipasang di document
+document.addEventListener('keydown', function(e) {
+  console.log('tombol ditekan: ' + e.key);
+});</code></pre>
+      </div>
+
+      <!-- counter -->
+      <div class="demo-card">
+        <h3>Counter — click event</h3>
+        <div class="counter-display">
+          <span id="counter-num">0</span>
+        </div>
+        <div class="btn-row" style="justify-content: center;">
+          <button id="btn-plus">+ tambah</button>
+          <button id="btn-min">− kurang</button>
+          <button id="btn-reset">reset</button>
+        </div>
+      </div>
+
+      <!-- hover zone -->
+      <div class="demo-card">
+        <h3>Hover zone — mouseover &amp; mouseout</h3>
+        <div id="hover-zone" class="hover-zone">arahkan mouse ke sini</div>
+      </div>
+
+      <!-- keyboard -->
+      <div class="demo-card">
+        <h3>Keyboard — keydown event</h3>
+        <p class="desc" style="margin-bottom: 8px;">Klik area ini dulu (fokus), lalu tekan tombol apapun di keyboard.</p>
+        <div id="key-zone" class="hover-zone" tabindex="0" style="cursor: pointer;">klik sini, lalu tekan keyboard</div>
+        <div class="result-box" id="key-output">—</div>
+      </div>
+
+      <!-- event log -->
+      <div class="demo-card">
+        <h3>Event log real-time</h3>
+        <div id="event-log" class="event-log">
+          <p class="log-empty">— belum ada event —</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- 6. createElement + appendChild + remove            -->
+    <!-- ================================================== -->
+    <section id="createelement" class="demo-section">
+      <div class="section-label">06</div>
+      <h2>createElement, appendChild &amp; remove</h2>
+      <p class="desc">Buat elemen HTML baru dari JavaScript dan tambahkan ke DOM.</p>
+
+      <div class="demo-card">
+        <h3>Kode yang dipakai</h3>
+        <pre><code>// buat elemen baru
+const li = document.createElement('li');
+
+// isi kontennya
+li.textContent = 'Item baru';
+
+// tambahkan ke elemen yang sudah ada
+document.getElementById('daftar').appendChild(li);
+
+// hapus elemen
+li.remove();
+
+// atau: hapus dari parentnya
+parent.removeChild(li);</code></pre>
+      </div>
+
+      <div class="demo-card">
+        <h3>Coba langsung — daftar dinamis</h3>
+        <div class="input-row">
+          <input type="text" id="item-input" placeholder="ketik nama item..." />
+          <button id="btn-add-item">tambah</button>
+        </div>
+        <ul id="daftar-item" class="daftar"></ul>
+        <p id="daftar-kosong" class="hint">Daftar masih kosong — tambahkan item di atas.</p>
+      </div>
+
+      <!-- clone node bonus -->
+      <div class="demo-card">
+        <h3>Bonus — cloneNode</h3>
+        <pre><code>// duplikat elemen yang sudah ada
+const klon = original.cloneNode(true); // true = salin anak-anaknya juga
+parent.appendChild(klon);</code></pre>
+        <div id="kartu-asli" class="kartu">
+          <strong>Kartu Asli</strong>
+          <span>ini kartu yang akan di-clone</span>
+        </div>
+        <div id="kontainer-klon" class="klon-grid"></div>
+        <div class="btn-row" style="margin-top: 12px;">
+          <button id="btn-clone">clone kartu</button>
+          <button id="btn-clear-klon">hapus semua klon</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Web Client Development · P7 — JavaScript DOM · Drestanto Muhammad Dyasputro, S.T., M.C.S.</p>
+  </footer>
+
+  <script src="dom.js"></script>
+</body>
+</html>
